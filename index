@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDX Dinner Gathering Invitation</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Futura:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'DingTalk JinBuTi';
+            src: local('DingTalk JinBuTi');
+        }
+        @font-face {
+            font-family: 'HarmonyOS Sans SC';
+            src: local('HarmonyOS Sans SC');
+        }
+        @font-face {
+            font-family: 'PingFang HK';
+            src: local('PingFang HK');
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'HarmonyOS Sans SC', sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .poster-container {
+            width: 720px;
+            min-height: 1200px;
+            background: linear-gradient(135deg, #1a237e, #0d47a1);
+            border-radius: 24px;
+            overflow: visible;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin: 20px auto;
+        }
+        
+        .background-accent {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 215, 64, 0.3) 0%, rgba(255, 215, 64, 0) 70%);
+            top: -100px;
+            right: -100px;
+            z-index: 1;
+        }
+        
+        .background-accent-2 {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            bottom: -50px;
+            left: -50px;
+            z-index: 1;
+        }
+        
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            min-height: 1200px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-family: 'DingTalk JinBuTi', sans-serif;
+            font-size: 40px;
+            color: #ffffff;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            font-size: 22px;
+            color: #ffd700;
+            font-weight: 500;
+        }
+        
+        .image-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .details-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .details-title {
+            font-family: 'DingTalk JinBuTi', sans-serif;
+            font-size: 28px;
+            color: #1a237e;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .details-title .material-icons {
+            margin-right: 10px;
+            color: #ffd700;
+            font-size: 28px;
+        }
+        
+        .details-content {
+            font-size: 22px;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .details-content .material-icons {
+            color: #1a237e;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        
+        .details-content p {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .notes-card {
+            background: rgba(255, 248, 225, 0.95);
+            border-radius: 16px;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #ffd700;
+        }
+        
+        .notes-title {
+            font-family: 'DingTalk JinBuTi', sans-serif;
+            font-size: 24px;
+            color: #1a237e;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .notes-title .material-icons {
+            margin-right: 10px;
+            color: #ff6f00;
+        }
+        
+        .notes-content {
+            font-size: 20px;
+            line-height: 1.5;
+            color: #333;
+        }
+        
+        .cta-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-family: 'DingTalk JinBuTi', sans-serif;
+            font-size: 24px;
+            color: #1a237e;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cta-title .material-icons {
+            margin-right: 10px;
+            color: #4caf50;
+        }
+        
+        .cta-link {
+            font-family: 'Futura', 'PingFang HK', sans-serif;
+            display: inline-block;
+            background: linear-gradient(90deg, #1a237e, #0d47a1);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 500;
+            margin-top: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .cta-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .map-link {
+            color: #1a237e;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.2s ease;
+        }
+        
+        .map-link:hover {
+            background-color: rgba(26, 35, 126, 0.1);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+        }
+        
+        .footer p {
+            font-family: 'DingTalk JinBuTi', sans-serif;
+            font-size: 22px;
+            color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <div class="poster-container">
+        <div class="background-accent"></div>
+        <div class="background-accent-2"></div>
+        <div class="content">
+            <div class="header">
+                <h1>🍽️ งานเลี้ยงพบปะสังสรรค์ ครั้งที่ 1 🍽️</h1>
+                <p>เชิญชวนพี่ๆ เพื่อนๆ ชาว MDX ทุกท่าน</p>
+            </div>
+            
+            <div class="image-container">
+                <img src="https://sfile.chatglm.cn/images-ppt/cf0ed7f70cc2.jpg" alt="River Wine Restaurant & Karaoke">
+            </div>
+            
+            <div class="details-card">
+                <div class="details-title">
+                    <span class="material-icons">event</span> รายละเอียดงาน
+                </div>
+                <div class="details-content">
+                    <p><span class="material-icons">calendar_today</span> วันเสาร์ที่ 15 พฤศจิกายน 2568</p>
+                    <p><span class="material-icons">schedule</span> เวลา 18.00 น.</p>
+                    <p><span class="material-icons">place</span> River Wine Restaurant & Karaoke</p>
+                    <p style="margin-left: 34px;">(ร้านริมน้ำตรงข้ามเกาะเกร็ด วิวดี บรรยากาศดี อาหารอร่อย)</p>
+                    <p><span class="material-icons">map</span> <a href="https://maps.app.goo.gl/AemGT8nQNRY88WkH8" class="map-link" target="_blank" rel="noopener noreferrer">Google Maps</a></p>
+                </div>
+            </div>
+            
+            <div class="notes-card">
+                <div class="notes-title">
+                    <span class="material-icons">warning</span> หมายเหตุ
+                </div>
+                <div class="notes-content">
+                    <p>เนื่องจากเป็นช่วงไว้ทุกข์ ขอความกรุณาใส่ชุดสุภาพ หรือชุดขาว-ดำ</p>
+                    <p>และขออนุญาติดื่มแอลกอฮอล์อย่างเปิดเผยครับ</p>
+                </div>
+            </div>
+            
+            <div class="cta-card">
+                <div class="cta-title">
+                    <span class="material-icons">how_to_reg</span> ลงทะเบียนเข้าร่วมงาน
+                </div>
+                <p style="font-size: 20px; margin-bottom: 10px;">กรุณากรอก Google Form เพื่อจัดเตรียมอาหารและเครื่องดื่ม</p>
+                <a href="https://forms.gle/gjTt9c4QMZC2wjTW8" class="cta-link" target="_blank" rel="noopener noreferrer">ลงทะเบียนที่นี่</a>
+            </div>
+            
+            <div class="footer">
+                <p>จากใจ บ้าน Apollo ❤️</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
